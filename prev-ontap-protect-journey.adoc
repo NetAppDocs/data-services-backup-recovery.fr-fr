@@ -281,7 +281,7 @@ Pour obtenir la liste des emplacements d'agent de console valides, reportez-vous
 * link:prev-ontap-backup-onprem-ontaps3.html["Sauvegarder ONTAP sur site vers ONTAP S3"]
 
 
-Pour effectuer une sauvegarde sur le stockage Azure Blob dans Azure China (21Vianet), déployez le Console agent dans une région Azure China en mode standard. Pour plus d'informations, consultez les procédures de sauvegarde Azure décrites ci-dessus.
+Pour effectuer une sauvegarde sur le stockage Blob Azure dans Azure China (21Vianet), déployez le Console agent dans la région China North 3 en mode standard. Pour plus d'informations, consultez les procédures de sauvegarde Azure décrites ci-dessus.
 
 
 

@@ -59,7 +59,7 @@ Si vous disposez déjà d’un agent de console déployé sur votre réseau virt
 
 Sinon, vous devrez créer un agent de console dans l’un de ces emplacements pour sauvegarder les données ONTAP sur le stockage Azure Blob.  Vous ne pouvez pas utiliser un agent de console déployé chez un autre fournisseur de cloud.
 
-Pour sauvegarder vers le stockage Azure Blob dans Azure China (21Vianet), vous devez déployer le Console agent dans une région Azure China en mode standard. Un Console agent que vous avez installé sur site, dans une région Azure commerciale ou dans Azure Government ne peut pas sauvegarder vers Azure China.
+Pour effectuer une sauvegarde vers Azure Blob storage dans Azure China (21Vianet), vous devez déployer le Console agent dans la région China North 3 en mode standard. Un Console agent que vous avez installé sur site, dans une région Azure commerciale ou dans Azure Government ne peut pas effectuer de sauvegarde vers Azure China.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["En savoir plus sur les agents de console"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Installer un agent de console dans Azure"^]
@@ -186,7 +186,7 @@ Vous devrez vérifier les exigences de licence pour Azure et la console :
 
 Vous pouvez créer des sauvegardes de systèmes sur site vers Azure Blob dans toutes les régions commerciales Azure et les régions Azure Government. Vous spécifiez la région où les sauvegardes seront stockées lors de la configuration du service.
 
-Vous pouvez également créer des sauvegardes sur Azure Blob dans les régions Azure China (21Vianet) (China East, China East 2, China East 3, China North, China North 2 et China North 3) lorsque le Console agent est déployé dans une région Azure China. Le Console agent utilise automatiquement les points de terminaison Azure China en fonction de sa région, et le compte de stockage de sauvegarde est créé dans la région du Console agent.
+Vous pouvez également créer des sauvegardes vers Azure Blob dans la région Azure China (21Vianet) North 3 lorsque le Console agent est déployé dans la région China North 3. Les autres régions Azure China ne sont pas prises en charge. Le Console agent utilise automatiquement les points de terminaison Azure China en fonction de sa région, et le compte de stockage de sauvegarde est créé dans la région du Console agent.
 
 
 
