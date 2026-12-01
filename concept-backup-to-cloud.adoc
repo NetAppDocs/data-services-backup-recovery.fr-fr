@@ -18,7 +18,7 @@ NetApp Backup and Recovery protège vos workloads ONTAP grâce à des snapshots 
 
 Une charge de travail est un regroupement logique de ressources au sein d'un système, géré comme une unité unique à des fins de protection, de gouvernance, de détection et de restauration. Dans Backup and Recovery, une charge de travail est l'unité que vous protégez. Sa signification dépend de la source de données : pour Kubernetes, une charge de travail est une application ; pour les environnements de machines virtuelles, c'est une machine virtuelle ; et pour les environnements de bases de données, c'est une base de données.
 
-La prise en charge de la sauvegarde et de la restauration est déjà intégrée à tous les systèmes ONTAP, il n’est donc pas nécessaire d’ajouter du matériel ou des passerelles de média supplémentaires. Cela rend les opérations de sauvegarde simples et rentables. NetApp Console simplifie la mise en œuvre de toute stratégie de sauvegarde, y compris l’ensemble des variantes de sauvegarde 3-2-1, sans avoir besoin de plusieurs gestionnaires de ressources ou de personnel spécialisé.
+La prise en charge de Backup and Recovery est déjà intégrée à tous les systèmes ONTAP, vous n’avez donc pas besoin de matériel supplémentaire ni de passerelles de médias. La prise en charge intégrée permet de maintenir des opérations de sauvegarde simples et rentables. NetApp Console simplifie la mise en œuvre de toute stratégie de sauvegarde, y compris l’ensemble des variantes de sauvegarde 3-2-1, sans nécessiter plusieurs gestionnaires de ressources ni de personnel spécialisé.
 
 
 
@@ -49,7 +49,7 @@ Utilisez NetApp Backup and Recovery pour atteindre les objectifs suivants :
 ** Protégez vos machines virtuelles et banques de données VMware avec NetApp Backup and Recovery.
 ** Sauvegardez les charges de travail VMware sur des fournisseurs de stockage compatibles.
 ** Restaurez les données VMware du cloud vers le vCenter local.
-** Vous pouvez restaurer la machine virtuelle exactement au même emplacement à partir duquel la sauvegarde a été effectuée ou vers un autre emplacement.
+** Restaurez la VM à l’emplacement où la sauvegarde a été effectuée ou à un autre emplacement.
 ** Utilisez NetApp Backup and Recovery sans SnapCenter Plug-in for VMware vSphere.
 ** Se référer àlink:br-use-vmware-protect-overview.html["Protégez les charges de travail VMware"] .
 
@@ -153,9 +153,9 @@ Pour tous les workloads, une licence de sauvegarde est requise uniquement pour l
 
 Vous pouvez choisir parmi trois options de licence :
 
-* *Apportez votre propre licence (BYOL)* : Achetez une licence à durée déterminée (1, 2 ou 3 ans) et à capacité déterminée (par incréments de 1 Tio) auprès de NetApp.  Saisissez le numéro de série fourni dans la NetApp Console pour activer le produit.  La licence couvre tous les systèmes sources de votre organisation.  Le renouvellement est requis lorsque la durée ou la limite de capacité est atteinte.
+* *Apportez votre propre licence (BYOL)* : achetez une licence à durée déterminée (un, deux ou trois ans) et basée sur la capacité (par incréments de 1 Tio) auprès de NetApp. Saisissez le numéro de série fourni dans la NetApp Console pour l’activer. La licence couvre tous les systèmes source de votre organisation. Un renouvellement est requis lorsque la durée ou la limite de capacité est atteinte.
 * *Pay As You Go (PAYGO)* : Abonnez-vous via la plateforme de votre fournisseur de cloud et payez par Gio de données sauvegardées, avec une facturation mensuelle. Aucun paiement initial n'est requis. Un essai gratuit de 30 jours est disponible lors de votre première inscription. Pour plus d'informations, reportez-vous à  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription["utiliser un abonnement NetApp Backup and Recovery PAYGO"].
-* *Contrat à durée déterminée* : disponible sur les places de marché AWS et Azure pour des abonnements de 6 mois ou d’un an. Deux contrats annuels sont proposés :
+* *Contrat à durée déterminée* : disponible sur les places de marché AWS et Azure par incréments de six mois ou d’un an. Deux contrats annuels sont disponibles :
 +
 ** *Sauvegarde dans le cloud* : Sauvegarde les données Cloud Volumes ONTAP et les données ONTAP sur site.
 ** *CVO Professional* : Regroupe Cloud Volumes ONTAP et NetApp Backup and Recovery, avec des sauvegardes illimitées pour les volumes Cloud Volumes ONTAP (la capacité de sauvegarde n’est pas décomptée de la licence).
@@ -207,7 +207,7 @@ NetApp Backup and Recovery protège les types de charges de travail suivants :
 * Stockage Google Cloud (volumes ONTAP et charges de travail Kubernetes uniquement)
 * StorageGRID
 * ONTAP S3
-* Stockage compatible S3 (charges de travail ONTAP Volumes uniquement)
+* Stockage compatible S3 (workloads ONTAP Volumes uniquement)
 
 
 
@@ -229,7 +229,7 @@ NOTE: Le stockage primaire vers le stockage d'objets est également pris en char
 [[where-backups-reside-in-object-store-locations]]
 === Où résident les sauvegardes dans les emplacements de stockage d'objets
 
-Les copies de sauvegarde sont stockées dans un magasin d’objets que la NetApp Console crée dans votre compte cloud. Il existe un magasin d’objets par cluster ou système, et la Console nomme le magasin d’objets comme suit `netapp-backup-clusteruuid`. Ne supprimez pas ce magasin d’objets.
+Les copies de sauvegarde sont stockées dans un espace de stockage d'objets que la NetApp Console crée dans votre compte cloud. La Console nomme l'espace de stockage d'objets comme suit `netapp-backup-clusteruuid`. Ne supprimez pas cet espace de stockage d'objets.
 
 * Dans AWS, la NetApp Console permet https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Fonctionnalité d'accès public au bloc Amazon S3"^] sur le bucket S3.
 * Dans Azure, NetApp Console utilise un groupe de ressources nouveau ou existant avec un compte de stockage pour le conteneur Blob. La Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["bloque l'accès public à vos données blob"] par défaut.

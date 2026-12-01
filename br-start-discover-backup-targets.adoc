@@ -25,6 +25,9 @@ Configurez vos cibles de sauvegarde (Amazon Web Services (AWS) S3, ONTAP S3, sto
 
 Vous pouvez découvrir ces cibles automatiquement ou les ajouter manuellement.
 
+
+NOTE: Le déploiement local de NetApp Console ne prend pas en charge Google Cloud Storage comme cible de sauvegarde. L'option *GCP* n'est pas disponible dans le déploiement local de Console.
+
 Fournissez les identifiants d'accès au compte de stockage. NetApp Backup and Recovery utilise ces identifiants pour découvrir et vérifier l'accès à vos compartiments de sauvegarde cibles.
 
 .Avant de commencer
@@ -119,7 +122,7 @@ Ajoutez manuellement un compartiment à une cible de sauvegarde hors site au lie
 
 *** *Versioning* : sélectionnez cette option pour activer le contrôle de version pour le bucket S3.  Le contrôle de version vous permet de conserver plusieurs versions d'objets dans le bucket, ce qui peut être utile à des fins de sauvegarde et de récupération.
 *** *Tags* : sélectionnez les balises pour le bucket S3.  Les balises sont des paires clé-valeur qui peuvent être utilisées pour organiser et gérer vos ressources S3.
-*** *Cryptage* : sélectionnez le type de cryptage pour le compartiment S3.  Les options sont soit des clés gérées par AWS S3, soit des clés AWS Key Management Service.  Si vous sélectionnez des clés AWS Key Management Service, vous devez fournir l'ID de clé.
+*** *Chiffrement* : Sélectionnez le type de chiffrement pour le bucket S3. Vous avez le choix entre des clés gérées par AWS S3 ou des clés AWS Key Management Service. Si vous sélectionnez des clés AWS Key Management Service, vous devez fournir l’ID de la clé.
 
 
 ** Pour Azure :

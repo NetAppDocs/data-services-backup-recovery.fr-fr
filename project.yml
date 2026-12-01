@@ -30,6 +30,8 @@ sidebar:
       url: "/br-limitations-kvm.html"
     - title: Limitations connues pour les charges de travail Oracle Database
       url: "/br-limitations-oracle.html"
+    - title: Limitations connues des charges de travail Kubernetes
+      url: "/br-limitations-kubernetes.html"
   - title: Commencer
     entries:
     - title: En savoir plus sur NetApp Backup and Recovery

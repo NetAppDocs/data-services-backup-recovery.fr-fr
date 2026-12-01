@@ -16,16 +16,15 @@ summary: Consultez les actions non prises en charge, les configurations non pris
 [role="lead"]
 Consultez les limitations actuelles des charges de travail KVM dans NetApp Backup and Recovery.
 
-Les actions et configurations suivantes ne sont pas prises en charge pour les charges de travail KVM dans NetApp Backup and Recovery :
+Ces actions et configurations non prises en charge s'appliquent aux workloads KVM dans NetApp Backup and Recovery.
 
 
 
 [[unsupported-actions]]
 == Actions non prises en charge
 
-Les actions suivantes ne sont pas prises en charge :
+Ces actions ne sont pas prises en charge :
 
-* Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
 * Cloner, monter ou démonter des machines virtuelles
 * Protéger les machines virtuelles stockées sur SAN
 * Protéger les applications
@@ -37,13 +36,28 @@ Les actions suivantes ne sont pas prises en charge :
 [[unsupported-configurations]]
 == Configurations non prises en charge
 
-Les configurations suivantes ne sont pas prises en charge :
+Ces configurations ne sont pas prises en charge :
 
 * Contrôle d'accès basé sur les rôles (RBAC)
 * Disques directement connectés à l'hôte KVM
 * Disques répartis sur plusieurs points de montage ou partages NFS
 * Format de disque RAW
 * Types de pools de stockage autres que NetFS (seul NetFS est pris en charge)
+* Stockage d'objets compatible S3
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitations du stockage d'objets dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
 
 
 
@@ -51,7 +65,7 @@ Les configurations suivantes ne sont pas prises en charge :
 [[troubleshooting-notes]]
 == Notes de dépannage
 
-Veuillez noter les points suivants lorsque vous utilisez des charges de travail KVM avec NetApp Backup and Recovery.
+Gardez ces remarques à l'esprit lorsque vous utilisez des workloads KVM avec NetApp Backup and Recovery.
 
 * Les sauvegardes peuvent échouer si l'agent invité QEMU n'est pas exécuté sur une machine virtuelle protégée. Pour éviter ce problème, assurez-vous que le  `qemu-guest-agent` démon est en cours d'exécution sur la machine virtuelle avant de lancer la sauvegarde.
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-sources-destinations.html 
 keywords: supported systems, supported regions, backup destinations, restore destinations, backup sources, secondary system, object storage, Amazon S3, Azure Blob, Google Cloud Storage, StorageGRID, ONTAP S3, Amazon FSx for NetApp ONTAP, Google Cloud NetApp Volumes Flex 
-summary: NetApp Backup and Recovery prend en charge la sauvegarde et la restauration des données sur une gamme de systèmes sources, de systèmes secondaires et de destinations de stockage objet. 
+summary: Recherchez les systèmes source, les systèmes secondaires, les destinations de stockage objet et les destinations de restauration pris en charge pour les opérations de sauvegarde et de restauration dans NetApp Backup and Recovery. 
 ---
 = Destinations de sauvegarde et de restauration prises en charge dans NetApp Backup and Recovery
 :hardbreaks:
@@ -96,6 +96,16 @@ NOTE: Wasabi est actuellement le seul fournisseur de stockage objet compatible S
 
 NOTE: Les références à « on-premises ONTAP system » incluent les systèmes FAS, AFF et ONTAP Select.
 
+[NOTE]
+====
+Remarques concernant le stockage objet source, secondaire et de destination pris en charge dans le déploiement local de NetApp Console :
+
+* Le déploiement local de NetApp Console prend en charge uniquement les systèmes ONTAP sur site comme systèmes source et secondaires. Les systèmes Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP et Google Cloud NetApp Volumes ne sont pas pris en charge.
+* Google Cloud Storage n'est pas pris en charge comme destination de sauvegarde. Amazon S3, Azure Blob, StorageGRID, ONTAP S3 et les solutions de stockage compatibles S3 sont pris en charge.
+* Le stockage compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+
+
+====
 
 
 [[supported-restore-destinations]]
@@ -162,7 +172,7 @@ NOTE: Wasabi est actuellement le seul fournisseur de stockage objet compatible S
 | Système ONTAP sur site 
 
 
-| Stockage objet compatible S3 (volumes ONTAP uniquement) | Système ONTAP sur site | Système ONTAP sur site 
+| Stockage d'objets compatible S3 (volumes ONTAP et workloads Kubernetes uniquement) | Système ONTAP sur site | Système ONTAP sur site 
 |===
 Ces restrictions s'appliquent aux restaurations :
 
@@ -174,3 +184,6 @@ Ces restrictions s'appliquent aux restaurations :
 
 
 NOTE: Les références à « on-premises ONTAP system » incluent les systèmes FAS, AFF et ONTAP Select.
+
+
+NOTE: Dans le déploiement local de NetApp Console, vous pouvez restaurer uniquement vers des systèmes ONTAP sur site. Les systèmes Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP et Google Cloud NetApp Volumes ne sont pas pris en charge, et vous ne pouvez pas restaurer à partir de Google Cloud Storage.

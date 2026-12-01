@@ -48,6 +48,33 @@ NOTE: Si vous utilisez un point de terminaison VPC privé pour les transferts de
 
 
 
+[[requirements-for-netapp-console-local-deployment]]
+== Configuration requise pour le déploiement local de NetApp Console
+
+Le déploiement local de NetApp Console n’utilise pas de Console agent. Si vous utilisez Backup and Recovery dans le déploiement local de NetApp Console, ignorez les sections relatives au Console agent sur cette page et respectez plutôt les exigences suivantes.
+
+* *Identifiants* : ajoutez les identifiants de votre compte AWS (ID de clé d’accès et clé d’accès secrète) dans le déploiement local de NetApp Console. Backup and Recovery les utilise pour créer et configurer des buckets et pour lire les sauvegardes pendant la navigation et la restauration.
+* *Autorisations* : l’utilisateur AWS a besoin des autorisations suivantes pour effectuer les opérations suivantes :
++
+** Créer et configurer des compartiments S3 : balisage, chiffrement, verrouillage d’objets, règles de cycle de vie, stratégie de compartiment, contrôles de propriété et blocage de l’accès public
+** Lister, lire et supprimer des objets dans le compartiment de sauvegarde
+** Décrivez les clés KMS, si vous utilisez votre propre clé de chiffrement
+** Décrivez les points de terminaison VPC, les VPC et les régions (EC2), si vous utilisez AWS PrivateLink
+** Lire les métriques de taille des compartiments (CloudWatch)
+
+
+* *Réseau*:
++
+** Les LIF intercluster ONTAP nécessitent un accès HTTPS (port 443) au point de terminaison S3, ou au point de terminaison VPC si vous utilisez AWS PrivateLink.
+** Le cluster de déploiement local NetApp Console nécessite un accès HTTPS aux points de terminaison AWS suivants, soit directement, soit via votre proxy : `s3.<region>.amazonaws.com`, `*.s3.<region>.amazonaws.com`, `ec2.<region>.amazonaws.com`, `kms.<region>.amazonaws.com`, et `monitoring.<region>.amazonaws.com`.
+
+
+* *Proxy* : si vous avez configuré un proxy dans le déploiement local de NetApp Console, Backup and Recovery envoie ses requêtes à AWS via ce proxy. Les transferts de données de sauvegarde et de restauration d’ONTAP vers S3 n’utilisent jamais le proxy ; assurez-vous donc que le réseau ONTAP peut atteindre Amazon S3. Le trafic vers S3 via un point de terminaison VPC n’utilise pas le proxy. Les autres requêtes AWS, telles que la recherche du point de terminaison VPC et les requêtes KMS, utilisent toujours le proxy.
+* *AWS PrivateLink* : Voir <<Configurez votre système pour une connexion privée à l'aide d'une interface de point de terminaison VPC>> pour connaître les exigences.
+
+
+
+
 [[prepare-your-console-agent]]
 == Préparez votre agent de console
 
@@ -170,7 +197,7 @@ Les exigences de mise en réseau du cluster ONTAP suivantes sont nécessaires :
 * Le cluster nécessite une connexion HTTPS entrante de l'agent de console au LIF de gestion du cluster.
 * Un LIF intercluster est requis sur chaque nœud ONTAP qui héberge les volumes que vous souhaitez sauvegarder.  Ces LIF interclusters doivent pouvoir accéder au magasin d’objets.
 +
-Le cluster initie une connexion HTTPS sortante via le port 443 depuis les LIF interclusters vers le stockage Amazon S3 pour les opérations de sauvegarde et de restauration.  ONTAP lit et écrit des données vers et depuis le stockage d'objets : le stockage d'objets ne s'initialise jamais, il répond simplement.
+Le cluster établit une connexion HTTPS sortante sur le port 443 depuis les LIFs d’intercluster vers le stockage Amazon S3 pour les opérations de sauvegarde et de restauration. ONTAP lit et écrit des données depuis et vers le stockage objet -- le stockage objet n’initie jamais de connexion et se contente de répondre.
 
 * Les LIF intercluster doivent être associés à l'_IPspace_ ONTAP doit utiliser pour se connecter au stockage d'objets. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["En savoir plus sur IPspaces"^] .
 +
@@ -367,6 +394,20 @@ Si vous souhaitez utiliser une connexion Internet publique standard, toutes les 
 
 Pour une connexion plus sécurisée via Internet entre votre centre de données local et le VPC, vous pouvez sélectionner une connexion AWS PrivateLink dans l'assistant d'activation de Backup. Cette option est nécessaire si vous prévoyez d'utiliser un VPN ou AWS Direct Connect pour connecter votre système local via une interface de terminal VPC utilisant une adresse IP privée.
 
+[NOTE]
+====
+Dans le déploiement local de NetApp Console, Backup and Recovery recherche le nom DNS du point de terminaison VPC que vous sélectionnez dans l'assistant d'activation et configure ONTAP pour y envoyer les données de sauvegarde. Les opérations de compartiment à partir du déploiement local de NetApp Console utilisent le même point de terminaison. Les exigences suivantes s'appliquent :
+
+* Le point de terminaison est un point de terminaison d’interface S3 dans la région du bucket, et il est dans l’état disponible.
+* Une connectivité réseau privée existe entre votre centre de données et le VPC, par exemple un VPN site à site ou AWS Direct Connect. Les LIF intercluster ONTAP ainsi que le cluster de déploiement local de la NetApp Console nécessitent cette connectivité.
+* Le groupe de sécurité du point de terminaison autorise le trafic HTTPS entrant (port 443) depuis ces réseaux.
+* Les serveurs DNS utilisés par le déploiement local de ONTAP et de NetApp Console résolvent le nom du point de terminaison (`*.vpce.amazonaws.com`) en adresses IP privées du point de terminaison. Ne remplacez pas le nom par des entrées dans le fichier hosts.
+* Les certificats d’autorité de certification du point de terminaison Amazon S3 sont installés sur le cluster ONTAP, de sorte qu’ONTAP se connecte au point de terminaison via HTTPS.
+
+
+Dans l'assistant d'activation, sélectionnez l'IPspace des LIFs d'intercluster, activez la *Configuration du point de terminaison privé* et sélectionnez le point de terminaison VPC. Ignorez l'étape relative au groupe de sécurité de l'agent Console.
+
+====
 .Étapes
 . Créez une configuration de point de terminaison d’interface à l’aide de la console Amazon VPC ou de la ligne de commande. https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html["Consultez les détails sur l'utilisation d'AWS PrivateLink pour Amazon S3"^] .
 . Modifiez la configuration du groupe de sécurité associé à l’agent de console.  Vous devez modifier la politique en « Personnalisé » (à partir de « Accès complet ») et vous devez<<Configurer les autorisations S3,ajouter les autorisations S3 à partir de la politique de sauvegarde>> comme indiqué précédemment.
@@ -374,7 +415,7 @@ Pour une connexion plus sécurisée via Internet entre votre centre de données 
 Si vous utilisez le port 80 (HTTP) pour communiquer avec le point de terminaison privé, vous n'avez rien d'autre à faire. Vous pouvez maintenant activer NetApp Backup and Recovery sur le cluster.
 
 +
-Si vous utilisez le port 443 (HTTPS) pour la communication avec le point de terminaison privé, vous devez copier le certificat du point de terminaison VPC S3 et l'ajouter à votre cluster ONTAP , comme indiqué dans les 4 étapes suivantes.
+Si vous utilisez le port 443 (HTTPS) pour la communication avec le point de terminaison privé, vous devez copier le certificat du point de terminaison VPC S3 et l'ajouter à votre cluster ONTAP, comme indiqué dans les quatre étapes suivantes.
 
 . Obtenez le nom DNS du point de terminaison à partir de la console AWS.
 . Obtenez le certificat à partir du point de terminaison VPC S3.  Vous faites cela en https://docs.netapp.com/us-en/console-setup-admin/task-maintain-connectors.html#connect-to-the-linux-vm["connexion à la machine virtuelle qui héberge l'agent de la console"^] et exécutez la commande suivante.  Lors de la saisie du nom DNS du point de terminaison, ajoutez « bucket » au début, en remplaçant le « * » :

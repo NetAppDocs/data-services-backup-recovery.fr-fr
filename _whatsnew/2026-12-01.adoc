@@ -1,0 +1,36 @@
+= NetApp Console : prise en charge de la version GA pour le déploiement local
+:allow-uri-read: 
+
+
+
+
+[[netapp-console-local-deployment-ga-release-support]]
+=== NetApp Console : prise en charge de la version GA pour le déploiement local
+
+Dans cette version, NetApp Backup and Recovery prend désormais en charge la version GA du déploiement local de NetApp Console pour tous les workloads. Le déploiement local de NetApp Console est un déploiement autonome de NetApp Console que vous pouvez installer sur votre propre infrastructure. La version GA apporte les nouvelles fonctionnalités suivantes :
+
+* *Amazon S3 comme cible de sauvegarde* : vous pouvez désormais sauvegarder des volumes ONTAP sur site, y compris des volumes FlexGroup, sur Amazon S3 et les restaurer à partir de ces sauvegardes. Vous pouvez créer un nouveau bucket ou en utiliser un existant, et utiliser DataLock pour protéger les sauvegardes contre la suppression et la modification.
+* *Stockage Blob Azure comme cible de sauvegarde* : vous pouvez désormais sauvegarder des volumes ONTAP sur site, y compris des volumes FlexGroup, vers le stockage Blob Azure et les restaurer à partir de ces sauvegardes. Vous pouvez créer un nouveau compte de stockage ou utiliser un compte existant.
+* *Stockage objet compatible S3 comme cible de sauvegarde* : vous pouvez désormais sauvegarder des volumes ONTAP sur site vers un stockage objet tiers compatible S3, tel que Wasabi ou MinIO, en plus de StorageGRID et ONTAP S3. DataLock, l’archivage et les configurations MetroCluster ne sont pas pris en charge avec le stockage objet compatible S3.
+* *Archivage de StorageGRID vers AWS ou Azure* : vous pouvez désormais transférer les anciennes sauvegardes StorageGRID vers Amazon S3 (S3 Glacier ou S3 Glacier Deep Archive) ou vers le stockage Blob Azure pour une conservation à long terme à moindre coût.
+* *Prise en charge d'AWS PrivateLink* : vous pouvez désormais acheminer le trafic de sauvegarde vers Amazon S3 via un point de terminaison d'interface S3 privé dans votre VPC au lieu du point de terminaison S3 public.
+* *Prise en charge d'Azure Private Link* : NetApp Backup and Recovery peut désormais créer un point de terminaison privé Azure pour le compte de stockage dans un sous-réseau de votre choix, afin que le trafic de sauvegarde reste sur votre réseau privé.
+* *Prise en charge des proxys* : NetApp Backup and Recovery peut désormais envoyer le trafic cloud via le proxy que vous configurez dans le déploiement local de NetApp Console. Les proxys explicites avec ou sans authentification, ainsi que les proxys explicites qui inspectent le trafic TLS à l’aide de votre certificat d’autorité de certification, sont pris en charge. Les proxys transparents ne sont pas pris en charge.
+* *Catalogue d’index sur un volume NFS ONTAP* : Vous pouvez désormais stocker le catalogue d’index utilisé par ONTAP Volumes Search & Restore sur un volume NFS ONTAP de votre choix, au lieu du stockage local sur le cluster de déploiement local NetApp Console.
+
+
+Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde dans le déploiement local de NetApp Console.
+
+Pour plus de détails sur le déploiement local de NetApp Console, reportez-vous à la https://docs.netapp.com/us-en/console-local/["NetApp Console documentation de déploiement local"^].
+
+
+
+[[kubernetes-workloads-enhancement]]
+=== Amélioration des workloads Kubernetes
+
+Dans cette version, NetApp Backup and Recovery introduit l’amélioration suivante pour les workloads Kubernetes :
+
+* *Prise en charge GA des ressources isolées du réseau* : si vous exécutez NetApp Backup and Recovery dans un déploiement local de NetApp Console, vous pouvez découvrir, protéger et restaurer des ressources Kubernetes isolées du réseau. Cette fonctionnalité n'est plus en préversion et est désormais généralement disponible pour cette version.
+
+
+Pour plus de détails sur la protection des charges de travail Kubernetes, consultez  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Découvrez comment protéger les charges de travail Kubernetes avec NetApp Backup and Recovery"^].

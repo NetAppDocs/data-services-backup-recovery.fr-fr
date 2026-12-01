@@ -14,12 +14,26 @@ summary: Avant de protéger des machines virtuelles, veuillez consulter les limi
 
 
 [role="lead"]
-Veuillez prendre connaissance de ces limitations avant d'utiliser NetApp Backup and Recovery pour les charges de travail VMware.
+Avant de protéger des machines virtuelles, comprenez les actions et les configurations que NetApp Backup and Recovery ne prend pas en charge pour les workloads VMware.
 
-NetApp Backup and Recovery ne prend pas en charge les actions suivantes pour les charges de travail VMware :
+NetApp Backup and Recovery ne prend pas en charge les actions et configurations suivantes pour les workloads VMware :
 
-* Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
 * Prise en charge de vVol
 * Intégration de courrier électronique
 * Prise en charge du contrôle d'accès basé sur les rôles (RBAC)
+* Stockage d'objets compatible S3
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitations du stockage d'objets dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
 

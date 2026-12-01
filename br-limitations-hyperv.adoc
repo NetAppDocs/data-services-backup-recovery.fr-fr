@@ -23,8 +23,22 @@ Consultez les limitations actuelles et les actions non prises en charge pour les
 
 NetApp Backup and Recovery ne prend pas en charge ces actions pour les workloads Hyper-V :
 
-* Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
-* NetApp Backup and Recovery ne prend actuellement pas en charge la protection des LUN Hyper-V hébergées sur des volumes FlexGroup.
+* NetApp Backup and Recovery ne prend pas en charge la protection des LUN Hyper-V hébergées sur des volumes FlexGroup.
 * Vous ne pouvez pas créer de groupes de ressources avec des machines virtuelles provenant de plusieurs hôtes Hyper-V.
 * Il est impossible de restaurer des machines virtuelles ou leurs données entre des systèmes équipés de processeurs de fournisseurs différents (Intel vers AMD ou inversement), quel que soit le paramètre "Processor compatibility" dans Hyper-V. Ce paramètre ne prend en charge que la compatibilité entre différentes générations d'un même fournisseur (par exemple, Intel vers Intel ou AMD vers AMD).
+* Le stockage d'objets compatible S3 n'est pas pris en charge pour les workloads Hyper-V.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitations du stockage d'objets dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
 

@@ -55,8 +55,7 @@ Les volumes FlexVol ne présentent pas cette limitation : vous pouvez sélection
 [[backup-to-object-limitations-for-ontap-volumes]]
 == Limitations de sauvegarde sur objet pour les volumes ONTAP
 
-* Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
-* Lors de la sauvegarde des données, NetApp Backup and Recovery ne maintient pas NetApp Volume Encryption (NVE). Les données chiffrées sur le volume NVE sont déchiffrées pendant leur transfert vers la destination, et le chiffrement n'est pas maintenu.
+* Lors de la sauvegarde des données, NetApp Backup and Recovery ne conserve pas NetApp Volume Encryption (NVE). Cela signifie que les données chiffrées sur le volume NVE seront déchiffrées lors de leur transfert vers la destination et que le chiffrement ne sera pas maintenu.
 +
 Pour une explication sur ces types de cryptage, reportez-vous àhttps://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["Présentation de la configuration du chiffrement de volume NetApp"^] .
 
@@ -88,6 +87,20 @@ Pour une explication sur ces types de cryptage, reportez-vous àhttps://docs.net
 * Les configurations SM-BC ne sont pas prises en charge.
 * ONTAP ne prend pas en charge la distribution des relations SnapMirror d'un seul volume vers plusieurs magasins d'objets ; par conséquent, cette configuration n'est pas prise en charge par NetApp Backup and Recovery.
 * Le mode WORM/Conformité sur un stockage d'objets est pris en charge sur Amazon S3, Google Cloud Platform (GCP), Azure et StorageGRID actuellement. Ceci est connu sous le nom de fonctionnalité DataLock, et elle doit être gérée à l'aide des paramètres NetApp Backup and Recovery, et non via l'interface du fournisseur de cloud.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+=== Limitations du stockage d'objets dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
 
 
 

@@ -95,7 +95,7 @@ Les références aux « systèmes ONTAP sur site » incluent les systèmes FAS, 
 [[search-restore-prerequisites]]
 == Prérequis de recherche et de restauration
 
-Assurez-vous que votre environnement répond à ces exigences avant d'activer la fonction Rechercher et restaurer :
+Veuillez vérifier que votre environnement répond à ces exigences avant d’activer Search & Restore :
 
 * Exigences du cluster :
 +
@@ -105,6 +105,7 @@ Assurez-vous que votre environnement répond à ces exigences avant d'activer la
 
 
 * NetApp recommande de monter un volume distinct sur l'agent Console pour améliorer la résilience de la fonction Recherche et restauration. Pour les instructions, reportez-vous à<<mount-volume-steps,monter le volume pour réindexer le catalogue>> .
+* Dans le déploiement local de NetApp Console, vous devez fournir un volume NFS ONTAP pour stocker le catalogue indexé. Pour connaître la configuration requise et la procédure, consultez <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Activez le catalogue indexé dans le déploiement local de NetApp Console>>.
 
 
 
@@ -144,7 +145,7 @@ Si vous utilisiez déjà NetApp Backup and Recovery avec un agent de console que
 
 * Exigences StorageGRID et ONTAP S3 :
 +
-Selon votre configuration, la recherche et la restauration sont implémentées de deux manières :
+Selon votre configuration, Search & Restore peut être implémenté de deux manières :
 
 +
 ** S'il n'y a pas d'informations d'identification de fournisseur cloud dans votre compte, les informations du catalogue indexé sont stockées sur l'agent de la console.
@@ -201,15 +202,18 @@ NetApp Backup and Recovery ne provisionne pas de compartiment séparé lorsque v
 
 Le catalogue indexé prend en charge les éléments suivants :
 
-* Efficacité de la recherche globale en moins de 3 minutes
+* Efficacité de recherche globale en moins de trois minutes
 * Jusqu'à 5 milliards de fichiers
 * Jusqu'à 5 000 volumes par cluster
 * Jusqu'à 100 000 instantanés par volume
-* Le délai maximal pour l’indexation de base est inférieur à 7 jours.  Le temps réel varie en fonction de votre environnement.
+* Le délai maximal pour l'indexation de base est inférieur à sept jours. Ce délai peut varier en fonction de votre environnement.
 
 
 .Étapes pour activer l'indexation d'un système :
 Si l’indexation a déjà été activée pour votre système, passez à la section suivante pour restaurer vos données.
+
+
+NOTE: Ces étapes s'appliquent à NetApp Console avec un agent Console. Dans le déploiement local de NetApp Console, reportez-vous à <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Activez le catalogue indexé dans le déploiement local de NetApp Console>>.
 
 Commencez par monter un volume distinct pour stocker les fichiers de catalogue. Cela permet d'éviter une perte de données si les fichiers de catalogue des instantanés deviennent trop volumineux. Cette étape n'est pas nécessaire sur chaque cluster ; vous pouvez monter n'importe quel volume provenant de l'un des clusters de votre environnement. Si vous ne le faites pas, l'indexation pourrait ne pas fonctionner correctement.
 
@@ -258,7 +262,105 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 .Résultat
 Une fois tous les services provisionnés et le catalogue indexé activé, le système s'affiche comme « Actif ».
 
-Selon la taille des volumes du système et le nombre de fichiers de sauvegarde dans les 3 emplacements de sauvegarde, le processus d'indexation initial peut prendre jusqu'à une heure.  Après cela, il est mis à jour de manière transparente toutes les heures avec des modifications progressives pour rester à jour.
+En fonction de la taille des volumes du système et du nombre de fichiers de sauvegarde dans les trois emplacements de sauvegarde, le processus d'indexation initial peut prendre jusqu'à une heure. Ensuite, il est mis à jour automatiquement toutes les heures de manière incrémentielle pour rester à jour.
+
+
+
+[[enable-the-indexed-catalog-in-netapp-console-local-deployment]]
+== Activez le catalogue indexé dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, le catalogue indexé est stocké sur un volume NFS ONTAP que vous fournissez. Vous ne pouvez pas stocker le catalogue sur le disque local du cluster de déploiement local de NetApp Console. La fourniture du volume est une opération ponctuelle et elle est nécessaire au fonctionnement de l'indexation.
+
+Lorsque vous activez l’indexation pour le premier système, Backup and Recovery vous invite à sélectionner un cluster ONTAP, une machine virtuelle de stockage, un volume et une LIF de données NFS. Le déploiement local de NetApp Console monte ce volume via NFS et y stocke le catalogue. Tous les systèmes pour lesquels l’indexation est activée partagent le même volume.
+
+.Exigences relatives au volume
+* Sélectionnez un nouveau volume vide et utilisez-le uniquement pour le catalogue indexé. Ne sélectionnez pas un volume contenant déjà d'autres fichiers. Le montage ou le démontage d'un tel volume échoue après environ 30 minutes. En cas d'échec, réessayez.
+* Le volume doit être en ligne et accessible en lecture/écriture, disposer d'un chemin de jonction et offrir au moins 20 Go d'espace utilisable. La réserve de snapshots n'est pas prise en compte dans ces 20 Go. Le volume ne peut pas être le volume racine de la VM de stockage.
+* La machine virtuelle de stockage doit disposer d’une interface logique de données NFS opérationnelle et accessible depuis le cluster de déploiement local de NetApp Console.
+* Le volume doit autoriser l'accès NFS depuis le cluster de déploiement local de NetApp Console. Les versions NFS 4.0, 4.1 et 4.2 sont prises en charge.
+* On estime que 100 Go contiennent environ 1 milliard de fichiers indexés. Les paramètres d'indexation vous avertissent lorsque le volume est utilisé à 80 %. Pour ajouter de l'espace, agrandissez le volume dans ONTAP.
+
+
+.Paramètres de volume recommandés dans ONTAP
+Créez le volume dans ONTAP System Manager (*Stockage > Volumes > Ajouter*) avec les paramètres suivants :
+
+[cols="30,70"]
+|===
+| Paramètre | Valeur 
+
+
+| Taille | Au moins 25 Go, afin que 20 Go restent utilisables après la réserve d'instantanés. Vous pouvez également définir la réserve d'instantanés sur 0. 
+
+
+| Type | Lire/écrire 
+
+
+| Garantie d'espace | Aucun (provisionnement limité) 
+
+
+| Langue | `c.utf_8` 
+
+
+| Chemin de jonction | Par exemple, `/<volume_name>` 
+
+
+| Style de sécurité | UNIX 
+
+
+| Autorisations UNIX | 755 
+
+
+| Utilisateur et groupe UNIX | 10001 
+
+
+| règles d'export | Une règle pour les adresses IP des nœuds de déploiement locaux de NetApp Console ou leur sous-réseau, avec le protocole NFS et `sys` pour les accès en lecture seule, en lecture/écriture et en superutilisateur. Attribuez la stratégie au volume. 
+
+
+| Règles d'export du volume racine | Les règles d'export du volume racine de la machine virtuelle de stockage doivent autoriser l'accès en lecture pour les mêmes clients. 
+|===
+
+TIP: Pour trouver les adresses IP des nœuds, exécutez  `kubectl get nodes -o wide` et utilisez la  `INTERNAL-IP` colonne.
+
+.Étapes
+. Effectuez l’une des opérations suivantes :
++
+** Si aucun système n'a été indexé, sur le tableau de bord de restauration sous _Rechercher et restaurer_, sélectionnez *Activer l'indexation pour les systèmes*.
+** Si au moins un système a déjà été indexé, sur le Restore Dashboard, sous _Search & Restore_, sélectionnez *Indexing settings*.
+
+
+. Lorsque vous y êtes invité, sélectionnez le cluster ONTAP, la VM de stockage, le volume et la LIF de données NFS pour le catalogue indexé.
+. Sélectionnez *Activer l'indexation* pour le système.
+
+
+.Résultat
+Le déploiement local de NetApp Console monte le volume, ce qui prend environ sept à neuf minutes. Une fois Indexed Catalog activé, le système s'affiche comme « Active ».
+
+.Points à connaître
+* Le montage d'un volume ne copie ni ne migre les fichiers. Les données de catalogue existantes ne sont pas déplacées vers le volume et les données de catalogue ne sont pas déplacées d'un volume à l'autre. Pour conserver un catalogue existant, copiez les fichiers sur le volume avant d'activer l'indexation. Les fichiers copiés doivent appartenir à l'ID utilisateur 10001, l'utilisateur non root qui exécute le catalogue.
+* Si vous augmentez la taille du volume dans ONTAP, Backup and Recovery n'affiche pas la nouvelle taille tant que vous n'avez pas démonté puis remonté le volume. Le volume persistant ne s'agrandit pas automatiquement lorsque le volume ONTAP est agrandi.
+* Vous pouvez démonter le volume ultérieurement. Le démontage désactive l'indexation pour tous les systèmes. Le volume ONTAP et ses données ne sont pas supprimés.
+
+
+
+CAUTION: Ne désactivez pas l'indexation. La désactivation de l'indexation pourrait corrompre les fichiers du catalogue.
+
+
+
+[[unmount-the-catalog-volume]]
+=== Démontez le volume du catalogue
+
+Si vous devez cesser d'utiliser le volume de catalogue, vous pouvez le démonter.
+
+.Étapes
+. Sur le tableau de bord de restauration, sous _Search & Restore_, sélectionnez *Paramètres d'indexation*.
+. Sous *Stockage du catalogue d'index*, sélectionnez *Démonter le volume du catalogue*.
+. Tapez `YES` pour confirmer.
+
+
+.Résultat
+Le démontage prend environ trois à cinq minutes. L'indexation est désactivée pour tous les systèmes et le catalogue n'utilise plus le volume. Aucune donnée n'est recopiée depuis le volume, et le volume ONTAP ainsi que ses données ne sont pas supprimés. Pour utiliser de nouveau l'indexation, sélectionnez *Activer l'indexation* et choisissez un volume.
+
+Vous ne pouvez pas démonter le volume pendant qu’il est en cours de montage, pendant que l’indexation est activée ou pendant qu’une réindexation est en cours.
 
 
 

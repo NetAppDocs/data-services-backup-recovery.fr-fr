@@ -18,10 +18,17 @@ Examinez les limitations actuelles et les solutions de contournement pour les ch
 
 
 
-[[limitation-in-the-backup-and-recovery-preview-for-netapp-console-local-deployment]]
-== Limitation dans l'aperçu de NetApp Backup and Recovery pour le déploiement local de la NetApp Console
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitations du stockage d'objets dans le déploiement local de NetApp Console
 
-Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
+
 
 
 

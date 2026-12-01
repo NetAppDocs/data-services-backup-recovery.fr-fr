@@ -17,10 +17,10 @@ summary: Sauvegardez les données des volumes ONTAP sur site dans Google Cloud S
 Sauvegardez les données de volume de vos systèmes ONTAP sur site sur Google Cloud Storage et sur un système de stockage secondaire à l'aide de NetApp Backup and Recovery. Préparez votre environnement, puis activez les sauvegardes.
 
 
+NOTE: Le déploiement local de NetApp Console ne prend pas en charge Google Cloud Storage comme cible de sauvegarde. Les étapes de cette page s'appliquent uniquement à NetApp Console.
+
+
 NOTE: Les « systèmes ONTAP sur site » incluent les systèmes FAS, AFF et ONTAP Select .
-
-
-NOTE: Pour basculer vers et depuis les charges de travail NetApp Backup and Recovery , reportez-vous àlink:br-start-switch-ui.html["Basculer vers différentes charges de travail de NetApp Backup and Recovery"] .
 
 
 
@@ -88,7 +88,7 @@ Suivez les instructions de Google pour configurer ces options d'accès privé.  
 [[verify-or-add-permissions-to-the-console-agent]]
 === Vérifier ou ajouter des autorisations à l'agent de la console
 
-Pour utiliser la fonctionnalité « Recherche et restauration » de NetApp Backup and Recovery , vous devez disposer d'autorisations spécifiques dans le rôle de l'agent de console afin qu'il puisse accéder au service Google Cloud BigQuery.  Consultez les autorisations ci-dessous et suivez les étapes si vous devez modifier la politique.
+Pour utiliser la fonctionnalité « Search & Restore » de NetApp Backup and Recovery, vous devez disposer d’autorisations spécifiques dans le rôle de l’agent Console afin qu’il puisse accéder au service Google Cloud BigQuery. Consultez les autorisations ci-dessous et suivez les étapes si vous devez modifier la stratégie.
 
 .Étapes
 . Dans le https://console.cloud.google.com["Console Google Cloud"^] , allez à la page *Rôles*.
@@ -124,7 +124,7 @@ bigquery.tables.create
 ** Pour les licences BYOL de NetApp Backup and Recovery , vous aurez besoin du numéro de série de NetApp qui vous permet d'utiliser le service pendant la durée et la capacité de la licence. link:br-start-licensing.html["Apprenez à gérer vos licences BYOL"] .
 
 
-* Vous devez disposer d'un abonnement Google pour l'espace de stockage d'objets où seront situées vos sauvegardes.
+* Vous avez besoin d'un abonnement Google pour l'espace de stockage d'objets où se trouveront vos sauvegardes.
 
 
 *Régions prises en charge*
@@ -188,7 +188,7 @@ Vous devez configurer les exigences suivantes sur le système qui se connecte au
 * Pour une architecture de sauvegarde en cascade, configurez les paramètres suivants sur le système _secondaire_.
 
 
-Les exigences de mise en réseau du cluster ONTAP suivantes sont nécessaires :
+Le cluster ONTAP doit répondre aux exigences réseau suivantes :
 
 * Le cluster ONTAP initie une connexion HTTPS via le port 443 du LIF intercluster vers Google Cloud Storage pour les opérations de sauvegarde et de restauration.
 +
@@ -197,7 +197,7 @@ ONTAP lit et écrit des données depuis et vers le stockage objet. Le stockage o
 * ONTAP nécessite une connexion entrante de l'agent de console au LIF de gestion du cluster.  L'agent de la console peut résider dans un VPC Google Cloud Platform.
 * Un LIF intercluster est requis sur chaque nœud ONTAP qui héberge les volumes que vous souhaitez sauvegarder.  Le LIF doit être associé à l'_IPspace_ ONTAP doit utiliser pour se connecter au stockage d'objets. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["En savoir plus sur IPspaces"^] .
 +
-Lorsque vous configurez NetApp Backup and Recovery, vous êtes invité à indiquer l'espace IP à utiliser.  Vous devez choisir l’espace IP auquel chaque LIF est associé.  Il peut s'agir de l'espace IP « par défaut » ou d'un espace IP personnalisé que vous avez créé.
+Lorsque vous configurez NetApp Backup and Recovery, vous êtes invité à sélectionner l'espace IP à utiliser. Choisissez l'espace IP auquel chaque LIF est associée. Il peut s'agir de l'espace IP « Default » ou d'un espace IP personnalisé que vous avez créé.
 
 * Les LIF inter-clusters des nœuds peuvent accéder au stockage d'objets.
 * Les serveurs DNS ont été configurés pour la machine virtuelle de stockage où se trouvent les volumes.  Découvrez comment https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["configurer les services DNS pour le SVM"^] .

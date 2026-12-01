@@ -19,8 +19,22 @@ Veuillez consulter les limitations actuelles et les actions non prises en charge
 Les actions suivantes ne sont pas prises en charge pour les charges de travail Oracle Database dans la version préliminaire de NetApp Backup and Recovery :
 
 * Après avoir effectué une récupération incomplète en restaurant une base de données à un point précis dans le temps ou à un SCN spécifique, si vous devez ultérieurement restaurer à un point antérieur à cette récupération, vous devez également sélectionner *fichiers de contrôle* dans les paramètres de destination de restauration. Sans la restauration du fichier de contrôle, la base de données ne peut pas être restaurée à un point antérieur à la précédente récupération incomplète.
-* Dans la version préliminaire de Backup and Recovery pour le déploiement local de NetApp Console, les sauvegardes vers le stockage objet sont prises en charge uniquement pour les destinations ONTAP S3 et StorageGRID. L'archivage des sauvegardes n'est pas pris en charge dans cette version préliminaire.
 * Sauvegardes hors ligne
-* La restauration d'une base de données en veille dans une configuration Oracle Data Guard vers son emplacement d'origine n'est actuellement pas prise en charge. Veuillez la restaurer vers un autre emplacement.
-* Les configurations Oracle Data Guard utilisant RAC et les configurations Oracle Active Data Guard ne sont pas prises en charge.
+* La restauration d'une base de données de secours dans une configuration Oracle Data Guard à son emplacement d'origine n'est pas prise en charge. Restaurez-la plutôt vers un autre emplacement.
+* Les configurations Oracle Data Guard qui utilisent RAC et les configurations Oracle Active Data Guard ne sont pas prises en charge.
+* Le stockage objet compatible S3 n'est pas pris en charge pour les workloads Oracle Database.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitations du stockage d'objets dans le déploiement local de NetApp Console
+
+Dans le déploiement local de NetApp Console, vous pouvez sauvegarder des workloads dans Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 et un stockage objet compatible S3. Les limitations suivantes s'appliquent au stockage objet :
+
+* Google Cloud Storage n'est pas pris en charge comme cible de sauvegarde.
+* Le stockage objet compatible S3 est pris en charge uniquement pour les volumes ONTAP et les workloads Kubernetes.
+* DataLock et l'archivage ne sont pas pris en charge pour les sauvegardes vers un stockage d'objets compatible S3.
+* Pour le stockage objet compatible S3, Backup and Recovery crée le compartiment. Vous ne pouvez pas utiliser un compartiment existant ni définir des options de chiffrement au niveau du compartiment.
+* MetroCluster configurations ne sont pas prises en charge avec le stockage d'objets compatible S3.
 
