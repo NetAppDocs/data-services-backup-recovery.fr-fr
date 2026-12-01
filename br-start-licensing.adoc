@@ -141,12 +141,25 @@ Utilisez ces liens pour souscrire un contrat PAYGO pour NetApp Backup and Recove
 [[exceeding-license-capacity]]
 == Dépassement de la capacité de licence
 
-Le dépassement de votre capacité sous licence pour la protection vers le stockage objet entraîne l’application des tarifs PAYGO. Sans abonnement PAYGO, vous ne pouvez pas créer de nouvelles sauvegardes vers le stockage objet, mais vous pouvez toujours restaurer les sauvegardes existantes sans garantie de service. Les snapshots locaux et la réplication vers le stockage secondaire ONTAP ne sont pas affectés. Renouvelez votre licence avant son expiration, car une licence expirée empêche la création de nouvelles sauvegardes vers le stockage objet et perturbe le service.
+Le dépassement de votre capacité sous licence pour la protection vers le stockage objet déclenche des tarifs PAYGO. La suite dépend de votre type de licence :
+
+* *BYOL avec un abonnement PAYGO* : les opérations de sauvegarde et de restauration se poursuivent sans interruption. La capacité au-delà de votre licence BYOL est facturée via votre abonnement PAYGO. Par exemple, si vous disposez d’une licence BYOL de 10 Tio, toute capacité au-delà de 10 Tio est facturée aux tarifs PAYGO.
+* *BYOL sans abonnement PAYGO*: Vous ne pouvez pas créer de nouvelles sauvegardes sur le stockage objet, mais vous pouvez toujours restaurer les sauvegardes existantes sans garantie de service.
+* *Abonnement PAYGO* : il n’y a pas de capacité sous licence à dépasser. Vous êtes facturé à l’heure pour les données que vous sauvegardez dans le stockage objet.
+
+
+Les snapshots locaux et la réplication vers le stockage secondaire ONTAP ne sont pas affectés. Renouvelez votre licence avant son expiration, car une licence expirée empêche la création de nouvelles sauvegardes vers le stockage objet et perturbe le service.
 
 
 
 [[what-happens-when-your-license-expires]]
 == Que se passe-t-il lorsque votre licence expire
+
+Lorsque votre licence BYOL expire, ce qui se passe dépend du fait que vous ayez également un abonnement PAYGO :
+
+* *Avec un abonnement PAYGO* : la protection vers le stockage objet se poursuit sans interruption de service, et la capacité que vous protégez est facturée aux tarifs PAYGO.
+* *Sans abonnement PAYGO*: le service est interrompu. Consultez la liste suivante pour savoir ce qui continue de fonctionner et ce qui s’arrête.
+
 
 Lorsque votre licence de Backup and Recovery expire :
 
