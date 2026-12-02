@@ -37,7 +37,7 @@ Une liste de points de récupération pour cette base de données s’affiche.
 . Dans la boîte de dialogue qui s’affiche, procédez comme suit :
 +
 .. Choisissez l’hôte qui doit monter le point de récupération dans la liste.
-.. Sélectionnez l’emplacement que Backup and Recovery doit utiliser pour monter le point de récupération.  Pour la version préliminaire, le montage à partir du magasin d'objets n'est pas pris en charge.
+.. Sélectionnez l’emplacement où Backup and Recovery doit monter le point de récupération. Le montage à partir du magasin d’objets n’est pas pris en charge.
 +
 Le chemin de montage que Backup and Recovery doit utiliser s'affiche.
 

@@ -90,7 +90,7 @@ indexpage:
       url: "/br-use-hyperv-backup.html"
     - title: Restaurer les charges de travail Hyper-V
       url: "/br-use-hyperv-restore.html"
-  - title: Protéger les charges de travail Oracle Database (aperçu)
+  - title: Protégez les charges de travail Oracle Database
     links:
     - title: Présentation de la protection des charges de travail de la base de données
         Oracle

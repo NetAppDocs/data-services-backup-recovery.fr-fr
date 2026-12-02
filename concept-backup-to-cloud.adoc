@@ -69,7 +69,7 @@ Utilisez NetApp Backup and Recovery pour atteindre les objectifs suivants :
 ** Se référer àlink:br-use-hyperv-protect-overview.html["Protégez les charges de travail Hyper-V"] .
 
 
-* *Charges de travail Oracle Database (Preview)*:
+* *workloads Oracle Database*:
 +
 ** Sauvegarder et restaurer les bases de données et les journaux
 ** Utiliser des groupes de protection pour gérer les tâches de sauvegarde
@@ -189,7 +189,7 @@ NetApp Backup and Recovery protège les types de charges de travail suivants :
 * Machines virtuelles et banques de données VMware
 * Charges de travail KVM
 * Charges de travail Hyper-V
-* Charges de travail de base de données Oracle (Aperçu)
+* workloads Oracle Database
 * Charges de travail Kubernetes
 
 

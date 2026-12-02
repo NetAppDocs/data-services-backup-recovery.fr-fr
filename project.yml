@@ -199,7 +199,7 @@ sidebar:
           url: "/br-use-hyperv-restore.html"
         - title: Restaurer les fichiers et dossiers Hyper-V
           url: "/br-use-hyper-v-restore-guest-files-and-folders.html"
-    - title: Protéger les charges de travail Oracle Database (Aperçu)
+    - title: Protégez les charges de travail Oracle Database
       entries:
       - title: Présentation de la protection des charges de travail de la base de
           données Oracle
