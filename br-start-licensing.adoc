@@ -88,7 +88,14 @@ Veuillez noter ce qui suit concernant les options de contrat annuel sur le march
 
 * Des contrats annuels sont disponibles sous forme d'offres privées sur chaque place de marché.
 * Les contrats annuels vous permettent de sauvegarder à la fois les données Cloud Volumes ONTAP et les données ONTAP sur site.
-* Vous pouvez souscrire un contrat annuel depuis la page Marketplace. Configurez votre abonnement depuis la page Marketplace, puis associez l’abonnement à vos https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["AWS"^], https://docs.netapp.com/us-en/console-setup-admin/task-adding-azure-accounts.html#subscribe["Azure"^] ou identifiants GCP. Notez que vous devrez également payer vos systèmes Cloud Volumes ONTAP à l’aide de cet abonnement de contrat annuel, car vous ne pouvez attribuer qu’un seul abonnement actif à vos identifiants AWS dans la Console.
+* Vous pouvez souscrire un contrat annuel depuis la page Marketplace. Configurez votre abonnement depuis la page Marketplace, puis associez l’abonnement à vos https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["AWS"^], https://docs.netapp.com/us-en/console-setup-admin/task-adding-azure-accounts.html#subscribe["Azure"^] ou identifiants GCP.
++
+** Si vous déployez Cloud Volumes ONTAP via link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html["offre autonome sur AWS Marketplace"], vous pouvez utiliser cette licence séparément pour l'abonnement. Vous devez convertir la licence autonome du plan Professional vers le plan Essentials. Pour plus d'informations, consultez link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing-charging.html#essentials-packages["Forfaits Essentials"^].
++
+Si vous n'utilisez pas l'offre autonome, vous devez également payer vos systèmes Cloud Volumes ONTAP au moyen de cet abonnement annuel. Sans l'offre autonome, vous ne pouvez associer qu'un seul abonnement actif à vos identifiants AWS dans la Console.
+
+
+
 * Si vous achetez un forfait « CVO Professional », il inclut des sauvegardes illimitées pour le système Cloud Volumes ONTAP sous licence, et ces sauvegardes ne sont pas décomptées de la capacité sous licence. Ce forfait ne prend pas en charge les sauvegardes des données ONTAP sur site ni des systèmes Cloud Volumes ONTAP sous licence via les packages Freemium ou Essentials ; seuls les systèmes Cloud Volumes ONTAP sous licence via le package Professional sont pris en charge.
 +
 Reportez-vous au https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing.html["Sujet sur les licences Cloud Volumes ONTAP"^] pour en savoir plus sur cette option de licence.

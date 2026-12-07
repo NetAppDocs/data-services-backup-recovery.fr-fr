@@ -48,7 +48,11 @@ Informations requises pour l'utilisation de clés gérées par le client pour le
 
 Pour les licences NetApp Backup and Recovery PAYGO, un abonnement Console est disponible sur AWS Marketplace qui permet les déploiements de Cloud Volumes ONTAP et NetApp Backup and Recovery.  Vous devez https://aws.amazon.com/marketplace/pp/prodview-oorxakq6lq7m4?sr=0-8&ref_=beagle&applicationId=AWSMPContessa["abonnez-vous à cet abonnement NetApp Console"^] avant d'activer NetApp Backup and Recovery.  La facturation de NetApp Backup and Recovery s'effectue via cet abonnement.
 
-Pour un contrat annuel qui vous permet de sauvegarder à la fois les données Cloud Volumes ONTAP et les données ONTAP sur site, vous devez vous abonner à partir du https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["Page AWS Marketplace"^] et puis https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["associer l'abonnement à vos informations d'identification AWS"^] .
+NetApp propose deux options de déploiement AWS Marketplace vous permettant de sauvegarder les données Cloud Volumes ONTAP et les données sur site :
+
+* Si vous déployez Cloud Volumes ONTAP via link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html["offre autonome sur AWS Marketplace"], vous pouvez utiliser cette licence séparément pour l'abonnement. Pour utiliser deux licences, vous devez convertir la licence autonome du forfait Professional en forfait Essentials.
+* Si vous utilisez le link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["Liste de NetApp Intelligent Services"^], abonnez-vous via cette annonce, puis https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["associer l'abonnement à vos informations d'identification AWS"^]. Avec cette option, vous ne pouvez associer qu'une seule licence aux identifiants AWS.
+
 
 Pour bénéficier d’un contrat annuel qui vous permet de regrouper Cloud Volumes ONTAP et NetApp Backup and Recovery, vous devez configurer le contrat annuel lorsque vous créez un système Cloud Volumes ONTAP. Cette option ne vous permet pas de sauvegarder des données sur site.
 
