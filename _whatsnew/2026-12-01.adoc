@@ -30,7 +30,7 @@ Pour plus de détails sur le déploiement local de NetApp Console, reportez-vous
 
 Dans cette version, NetApp Backup and Recovery introduit l’amélioration suivante pour les workloads Kubernetes :
 
-* *Prise en charge GA des ressources isolées du réseau* : si vous exécutez NetApp Backup and Recovery dans un déploiement local de NetApp Console, vous pouvez découvrir, protéger et restaurer des ressources Kubernetes isolées du réseau. Cette fonctionnalité n'est plus en préversion et est désormais généralement disponible pour cette version.
+* *Disponibilité générale de la prise en charge des ressources isolées du réseau* : Si vous exécutez NetApp Backup and Recovery dans un déploiement local de NetApp Console, vous pouvez découvrir, protéger et restaurer des ressources Kubernetes isolées du réseau. Cette fonctionnalité n’est plus en préversion et est désormais généralement disponible pour cette version.
 
 
 Pour plus de détails sur la protection des charges de travail Kubernetes, consultez  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Découvrez comment protéger les charges de travail Kubernetes avec NetApp Backup and Recovery"^].

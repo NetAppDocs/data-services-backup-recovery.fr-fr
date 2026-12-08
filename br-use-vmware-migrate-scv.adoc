@@ -1,0 +1,177 @@
+---
+sidebar: sidebar 
+permalink: br-use-vmware-migrate-scv.html 
+keywords: SnapCenter Plug-in for VMware, SCV, migrate, migration, vCenter, VMware, resource groups, protection groups, Backup and Recovery, local deployment 
+summary: Migrez la protection des workloads VMware du SnapCenter Plug-in for VMware vSphere vers NetApp Backup and Recovery dans NetApp Console ou le déploiement local de NetApp Console. 
+---
+= Migration de SnapCenter Plug-in for VMware vers NetApp Backup and Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Migrez la protection de vos datastores et VM VMware du SnapCenter Plug-in for VMware vSphere vers NetApp Backup and Recovery afin de pouvoir les gérer à partir de NetApp Console ou du déploiement local de NetApp Console.
+
+*Rôle requis dans la NetApp Console* Super administrateur de NetApp Backup and Recovery. En savoir plus link:reference-roles.html["Rôles et privilèges de sauvegarde et de récupération"].
+
+La migration comporte deux parties. Tout d’abord, vous importez les métadonnées de vCenter et du plug-in SnapCenter, ce qui ajoute vCenter comme non géré. Ensuite, vous gérez vCenter dans NetApp Backup and Recovery, ce qui migre ses ressources. Après la migration, vous examinez les stratégies et les groupes de protection migrés, puis vous reprenez la protection.
+
+Cette procédure s'applique à la fois à NetApp Console et au déploiement local de NetApp Console. Les différences entre les deux sont indiquées dans les étapes.
+
+
+
+[[netapp-console-vs-console-local-deployment]]
+== NetApp Console vs. déploiement local de Console
+
+La séquence d'importation et de gestion est la même pour les deux modes de déploiement, avec les différences suivantes :
+
+[cols="25,37,38"]
+|===
+| Sujet | NetApp Console | NetApp Console déploiement local 
+
+
+| Où s’exécute NetApp Backup and Recovery | Sur un agent Console et des conteneurs de service distincts. | Sur un seul appareil. Les services de virtualisation s'exécutent ensemble sur cet appareil. 
+
+
+| Sélection de l'agent de la Console | Vous sélectionnez un agent Console sur la page d'importation. La page *Inventaire* affiche une colonne *Agents*. | Il n’existe ni champ *Agents* ni colonne *Agents*. L’appareil auquel vous êtes connecté se connecte directement au Plug-in SnapCenter. 
+
+
+| connectivité réseau | L'agent Console doit pouvoir accéder au SnapCenter Plug-in et à vCenter. | L'appliance de déploiement local de NetApp Console doit pouvoir accéder au Plug-in SnapCenter et à vCenter. 
+|===
+
+
+[[what-migrates]]
+== Ce qui migre
+
+Lorsque vous gérez le vCenter importé, NetApp Backup and Recovery effectue les opérations suivantes :
+
+* Crée un groupe de protection pour chaque groupe de ressources dans le Plug-in SnapCenter.
+* Crée des règles NetApp Backup and Recovery à partir des planifications et des règles du plug-in SnapCenter. Par exemple, une règle primaire dans le plug-in SnapCenter devient une règle de snapshot locale.
+* Migre les métadonnées de sauvegarde telles quelles. La liste des sauvegardes peut afficher plus de sauvegardes que celles actuellement présentes dans le cloud. La conservation dans le cloud supprime ultérieurement les entrées supplémentaires. Vous pouvez restaurer à partir du cloud tant que la sauvegarde existe dans l’emplacement cloud.
+* Place les groupes de ressources du SnapCenter Plug-in en mode maintenance. Cela suspend la création d'instantanés et les transferts de sauvegarde depuis le plug-in.
+* Crée les nouvelles politiques et les groupes de protection dans un état suspendu.
+
+
+
+
+[[before-you-begin]]
+== Avant de commencer
+
+Veuillez consulter les exigences et les limitations avant de procéder à la migration.
+
+* Ajoutez le système de stockage principal, ainsi que le système de stockage secondaire si vous en utilisez un, à NetApp Console ou au déploiement local de NetApp Console. Cela permet à NetApp Backup and Recovery de détecter les datastores et les VM dans le vCenter. Si vous importez immédiatement après avoir ajouté un système de stockage, l’importation peut échouer. Patientez quelques minutes avant d’importer. Consultez link:concept-start-prereq-snapcenter-import.html["Conditions préalables à l'importation de ressources depuis SnapCenter"].
+* Activez SSH sur l’appliance virtuelle du SnapCenter Plug-in et vérifiez que vous pouvez vous y connecter.
+* Veuillez avoir les informations suivantes à disposition :
++
+** L'adresse IP et le numéro de port du SnapCenter Plug-in for VMware vSphere. Le port par défaut est 8144, sauf si votre déploiement utilise un port différent.
+** Le nom d'utilisateur et le mot de passe que vous avez créés lors du déploiement de l'OVA
+** Le mot de passe SSH de l'utilisateur root du plug-in
+** Le nom de domaine complet (FQDN) ou l’adresse IP de vCenter, le numéro de port, le nom d’utilisateur et le mot de passe
+
+
+* Assurez-vous que chaque groupe de ressources que vous souhaitez migrer possède une stratégie. La migration est bloquée pour un groupe de ressources sans stratégie.
+* Si vous utilisez le déploiement local de NetApp Console, assurez-vous que l’appliance de déploiement local de NetApp Console peut accéder au plug-in SnapCenter et à vCenter via le réseau. Le déploiement local de NetApp Console n’utilise pas d’agent Console.
+* Vous n'avez pas besoin de mettre à jour le SnapCenter Plug-in avant la migration.
+
+
+.Limitations
+* Vous ne pouvez migrer qu’un seul SnapCenter Plug-in à la fois. Si une migration est déjà en cours, NetApp Backup and Recovery affiche un message.
+* NetApp Backup and Recovery détecte VMware vCenter, mais ne détecte pas les vVols ni les machines virtuelles sur vVols.
+* Les dossiers et les balises des groupes de ressources ne sont pas migrés.
+* Les scripts de prétraitement et de post-traitement ne sont pas migrés.
+* La migration des systèmes de stockage n'est pas prise en charge.
+* Vous ne pouvez pas revenir en arrière depuis NetApp Backup and Recovery. Pour revenir au SnapCenter Plug-in, annulez la protection du groupe de protection dans NetApp Backup and Recovery, puis reprenez le groupe de ressources dans le SnapCenter Plug-in.
+* Après la migration, les opérations à la demande restent disponibles dans le SnapCenter Plug-in, mais elles ne sont pas prises en charge.
+
+
+
+
+[[import-the-vcenter-and-snapcenter-plug-in-metadata]]
+== Importez les métadonnées du plug-in vCenter et SnapCenter
+
+Importez le vCenter et le plug-in SnapCenter afin que NetApp Backup and Recovery puisse ajouter le vCenter comme non géré.
+
+.Étapes
+. Dans la navigation de gauche de la NetApp Console , sélectionnez *Protection* > *Sauvegarde et récupération*.
+. Sélectionnez *Paramètres*.
+. Sélectionnez *Importer depuis SnapCenter* > *Importer depuis SnapCenter*.
+. Dans le champ *Importer depuis*, sélectionnez *SnapCenter Plug-in for VMware (SCV)*.
+. Saisissez les identifiants de l’hôte du SnapCenter Plug-in for VMware :
++
+** *Adresse IP* : Saisissez l’adresse IP du SnapCenter Plug-in for VMware vSphere.
+** *Numéro de port*: Saisissez le numéro de port du plug-in.
+** *Nom d'utilisateur* et *Mot de passe* : Saisissez le nom d'utilisateur et le mot de passe que vous avez créés lors du déploiement de l'OVA.
+** *Mot de passe SSH* : Saisissez le mot de passe SSH de l’utilisateur root.
+** *Agents* : sélectionnez l’agent Console que vous utilisez avec le plug-in. Ce champ s’applique uniquement à la NetApp Console. Le déploiement local de la NetApp Console n’utilise pas d’agent Console.
+
+
+. Saisissez les identifiants VMware vCenter :
++
+** *Identifiants existants* : Choisissez le nom des identifiants que vous avez déjà ajoutés.
+** *Ajouter de nouveaux identifiants* : saisissez un nom d'identifiant, l'adresse IP ou le nom de l'hôte vCenter, le nom d'utilisateur et le mot de passe vCenter, ainsi que le numéro de port vCenter.
+
+
+. Sélectionnez *Importer* pour valider vos entrées et enregistrer le plug-in SnapCenter .
+
+
+.Résultat
+Le vCenter apparaît sur la page *Inventaire* avec le statut « Non géré ». NetApp Backup and Recovery n'a pas encore pris en charge la protection.
+
+Si la validation de l'importation échoue, NetApp Backup and Recovery n'ajoute pas le vCenter, et le vCenter n'apparaît pas sur la page *Inventaire*. Vérifiez les informations que vous avez saisies, puis relancez l'importation.
+
+
+TIP: Si vous oubliez le mot de passe administrateur du plug-in, vous pouvez le réinitialiser depuis la console de maintenance de l’appliance virtuelle SnapCenter Plug-in. Sélectionnez *Configuration de l’application* > *Modifier le nom d’utilisateur et le mot de passe pour se connecter à l’interface utilisateur SCV*.
+
+
+
+[[manage-the-vcenter-in-netapp-backup-and-recovery]]
+== Gérer le vCenter dans NetApp Backup and Recovery
+
+Gérez le vCenter importé pour migrer ses groupes de ressources, ses stratégies et ses instantanés. Après avoir géré le vCenter, vous ne gérez plus ces ressources dans le Plug-in SnapCenter. NetApp Backup and Recovery migre l’ensemble du vCenter en une seule opération.
+
+.Étapes
+. Dans le menu NetApp Backup and Recovery , sélectionnez *Inventaire*.
+. Sélectionnez le vCenter importé dont le statut est « Non géré ».
+. Sélectionnez l'icône Actionsimage:../media/icon-action.png["Option Actions"] > *Voir les détails*.
+. Depuis la page workload, sélectionnez l'icône Actions image:../media/icon-action.png["Option Actions"] > *Gérer* pour ouvrir la page *Gérer vCenter*.
++
+
+NOTE: Si vous continuez, les planifications du plug-in SnapCenter pour ce vCenter s'arrêtent, et NetApp Backup and Recovery gère désormais le vCenter.
+
+. Cochez la case à cocher *Do you want to continue with the migration?*, puis sélectionnez *Manage*.
+
+
+.Résultat
+NetApp Backup and Recovery lance une tâche de migration pour le vCenter. Une fois la migration terminée, la page *Inventaire* affiche le vCenter avec le statut « Managed », et les ressources migrées apparaissent dans l'inventaire. Après la migration, les sauvegardes planifiées du plug-in SnapCenter ne s'exécutent plus, et NetApp Backup and Recovery gère le vCenter.
+
+Si la migration échoue, supprimez le vCenter de la page *Inventory* de NetApp Backup and Recovery, puis <<import-the-vcenter-and-snapcenter-plug-in-metadata,importer les métadonnées du plug-in vCenter et SnapCenter>> à nouveau.
+
+
+NOTE: Si l'opération *Gérer* échoue parce que l'identifiant du plug-in SnapCenter est manquant, importez de nouveau le plug-in SnapCenter, puis gérez le vCenter.
+
+
+
+[[review-the-migrated-policies-and-protection-groups]]
+== Examinez les politiques migrées et les groupes de protection
+
+Après la migration, les nouvelles stratégies et les nouveaux groupes de protection n'incluent pas d'emplacement cloud, et les groupes de protection sont suspendus. Examinez-les et mettez-les à jour afin que NetApp Backup and Recovery puisse protéger vos VM et vos datastores.
+
+.Étapes
+. Vérifiez les politiques migrées. Pour chaque politique que vous souhaitez sauvegarder sur un stockage objet, modifiez-la et ajoutez l’emplacement cloud. Reportez-vous à link:br-use-policies-vmware-create.html["Gérer les stratégies de sauvegarde VMware"].
+. Examinez les groupes de protection migrés. Reportez-vous à link:br-use-vmware-protection-groups.html["Gérer les groupes de protection VMware"].
+. Reprenez chaque groupe de protection que vous souhaitez que NetApp Backup and Recovery protège. Consultez link:br-use-vmware-protection-groups.html#resume-a-protection-groups-backup-schedule["Reprendre la planification de sauvegarde d'un groupe de protection"].
+
+
+.Résultat
+Les groupes de protection passent au statut « Protected » et NetApp Backup and Recovery exécute les sauvegardes planifiées.
+
+
+
+[[clean-up-the-snapcenter-plug-in]]
+== Nettoyez le SnapCenter Plug-in
+
+Après avoir vérifié que vos workflows de sauvegarde et de restauration fonctionnent dans NetApp Backup and Recovery, supprimez l'appliance virtuelle du SnapCenter Plug-in pour éviter la gestion en double des mêmes ressources.
